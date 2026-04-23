@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matching Game - Unit 10: The Ecosystem (Nouns)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== SCENE: MOONLIT LAKE (2D/3D) ========== -->
+    <div class="scene" aria-hidden="true">
+        <!-- Stars -->
+        <div id="stars"></div>
+
+        <!-- Moon with 3D glow -->
+        <div class="moon-wrap">
+            <div class="moon-halo"></div>
+            <div class="moon">
+                <div class="crater crater-1"></div>
+                <div class="crater crater-2"></div>
+                <div class="crater crater-3"></div>
+                <div class="crater crater-4"></div>
+            </div>
+        </div>
+
+        <!-- Moon reflection on water -->
+        <div class="moon-reflection"></div>
+
+        <!-- Tree silhouette (left, bare branches — wintry lake vibe) -->
+        <svg class="tree-silhouette" viewBox="0 0 220 360" preserveAspectRatio="xMinYMax meet">
+            <!-- Small island under the tree -->
+            <ellipse cx="110" cy="352" rx="100" ry="8" fill="#060212"/>
+            <!-- Trunk -->
+            <path d="M108,360 Q104,280 100,220 Q96,170 100,130 L108,360 Q118,280 122,220 Q125,170 120,130 Z"
+                fill="#060212"/>
+            <!-- Main branches -->
+            <path d="M105,200 Q85,180 60,168 Q75,172 95,192 Z" fill="#060212"/>
+            <path d="M115,200 Q140,178 170,162 Q150,172 125,192 Z" fill="#060212"/>
+            <path d="M103,170 Q80,150 50,130 Q72,145 97,162 Z" fill="#060212"/>
+            <path d="M118,170 Q145,148 180,128 Q155,145 123,162 Z" fill="#060212"/>
+            <path d="M101,140 Q85,115 62,90 Q82,110 98,135 Z" fill="#060212"/>
+            <path d="M120,140 Q140,115 165,90 Q142,110 122,135 Z" fill="#060212"/>
+            <path d="M103,110 Q95,80 85,50 Q98,78 105,108 Z" fill="#060212"/>
+            <path d="M117,110 Q128,80 140,50 Q125,78 118,108 Z" fill="#060212"/>
+            <!-- Twigs — drawn as thin lines on top -->
+            <g stroke="#060212" stroke-width="1.6" fill="none" stroke-linecap="round">
+                <path d="M60,168 Q48,158 35,155"/>
+                <path d="M170,162 Q184,152 198,150"/>
+                <path d="M50,130 Q38,118 24,112"/>
+                <path d="M180,128 Q194,114 208,108"/>
+                <path d="M62,90 Q52,72 42,58"/>
+                <path d="M165,90 Q178,72 188,58"/>
+                <path d="M85,50 Q80,30 76,12"/>
+                <path d="M140,50 Q144,30 148,12"/>
+                <path d="M100,130 Q90,110 82,94"/>
+                <path d="M120,130 Q132,110 140,94"/>
+            </g>
+        </svg>
+
+        <!-- Boat + fisherman silhouette -->
+        <svg class="boat-silhouette" viewBox="0 0 220 140" preserveAspectRatio="xMaxYMax meet">
+            <!-- Rod -->
+            <line x1="130" y1="70" x2="195" y2="10" stroke="#0a0418" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Fishing line -->
+            <line x1="195" y1="10" x2="200" y2="95" stroke="#0a0418" stroke-width="0.8" opacity="0.6"/>
+            <!-- Fisherman -->
+            <ellipse cx="120" cy="55" rx="8" ry="9" fill="#0a0418"/>
+            <path d="M112,64 Q110,75 108,90 L132,90 Q130,75 128,64 Z" fill="#0a0418"/>
+            <!-- Arm holding rod -->
+            <path d="M128,70 Q132,68 135,70" stroke="#0a0418" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <!-- Boat -->
+            <path d="M55,95 Q110,115 180,95 L170,110 Q110,125 65,110 Z" fill="#0a0418"/>
+        </svg>
+
+        <!-- Water reflection gradient overlay -->
+        <div class="water-shimmer"></div>
+    </div>
+
+    <!-- ========== FLOATING PARTICLES (fireflies) ========== -->
+    <div id="particles"></div>
+
+    <!-- ========== STREAK BANNER ========== -->
+    <div class="streak-banner" id="streak-banner"></div>
+
+    <!-- ========== MAIN CONTAINER ========== -->
+    <div class="game-container">
+
+        <!-- ========== HEADER ========== -->
+        <header class="game-header">
+            <h1 class="game-title">Matching</h1>
+            <p class="game-subtitle">Unit 10 &bull; The Ecosystem &bull; Paragraph A &bull; Nouns</p>
+        </header>
+
+        <!-- ========== SCORE PANEL ========== -->
+        <div class="score-panel">
+            <div class="score-item">
+                <span class="score-label">Matched</span>
+                <span class="score-value" id="matched-count">0 / 14</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">Mistakes</span>
+                <span class="score-value" id="mistakes">0</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">Streak</span>
+                <span class="score-value" id="streak">0</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">Time</span>
+                <span class="score-value" id="timer">00:00</span>
+            </div>
+        </div>
+
+        <!-- ========== BUTTONS ========== -->
+        <div class="btn-container">
+            <button class="btn btn-primary" onclick="initGame()">New Game</button>
+        </div>
+
+        <!-- ========== INSTRUCTION ========== -->
+        <p class="instruction">
+            Click a <strong>word</strong> on the left, then click its <em>meaning</em> on the right to match them.
+        </p>
+
+        <!-- ========== GAME BOARD ========== -->
+        <div class="game-board">
+            <!-- Left: Words -->
+            <div>
+                <div class="column-header words-header">Words</div>
+                <div class="card-column" id="word-column"></div>
+            </div>
+            <!-- Right: Meanings -->
+            <div>
+                <div class="column-header meanings-header">Meanings</div>
+                <div class="card-column" id="meaning-column"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========== WIN MODAL ========== -->
+    <div class="modal-overlay" id="win-modal">
+        <div class="modal-box">
+            <div class="modal-trophy">&#127770;</div>
+            <div class="modal-title">Moonlit Victory!</div>
+            <div class="modal-stars" id="modal-stars"></div>
+            <div class="modal-stats" id="modal-stats"></div>
+            <button class="btn btn-accent" onclick="initGame()">Play Again</button>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="game-footer">
+        Grade 11 &mdash; Unit 10: The Ecosystem &mdash; Vocabulary Practice
+    </footer>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script src="data.js"></script>
+    <script src="game.js"></script>
+
+</body>
+</html>
